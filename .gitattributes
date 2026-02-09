@@ -1,0 +1,7 @@
+*.h     eol=lf
+*.c     eol=lf
+*.hpp   eol=lf
+*.cpp   eol=lf
+*.py    eol=lf
+*.md    eol=lf
+*.txt   eol=lf
