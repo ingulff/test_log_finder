@@ -22,11 +22,27 @@ add_executable(${SOURCE_TARGET_NAME})
 set(DEFAULT_LOGS_PATH "./logs")
 set(LOGS_PATH ${DEFAULT_LOGS_PATH})
 
+set(DEFAULT_LOGS_COUNT 20)
+set(LOGS_COUNT ${DEFAULT_LOGS_COUNT})
+
+set(DEFAULT_SEARCH_PATTERN "Startup: MetaTrader 4 Server 4.00")
+set(SEARCH_PATTERN ${DEFAULT_SEARCH_PATTERN})
+
 if(DEFINED TT_LOGS_PATH)
     set(LOGS_PATH "${TT_LOGS_PATH}")
 endif()
 
+if(DEFINED TT_LOGS_COUNT)
+    set(LOGS_COUNT ${TT_LOGS_COUNT})
+endif()
+
+if(DEFINED TT_SEARCH_PATTERN)
+    set(SEARCH_PATTERN ${TT_PATTERN})
+endif()
+
 message(STATUS "target:${EXECUTABLE_TARGET_NAME} option LOGS_PATH=${LOGS_PATH}")
+message(STATUS "target:${EXECUTABLE_TARGET_NAME} option LOGS_COUNT=${LOGS_COUNT}")
+message(STATUS "target:${EXECUTABLE_TARGET_NAME} option SEARCH_PATTERN=${SEARCH_PATTERN}")
 
 # other options
 
@@ -42,6 +58,11 @@ message(STATUS "target:${EXECUTABLE_TARGET_NAME} option LOGS_PATH=${LOGS_PATH}")
 
 set(${EXECUTABLE_TARGET_NAME}_source
     ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/error.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/task.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/worker.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/settings/cli_options_parser.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/settings/options_validator.cpp
 )
 
 # other sources
@@ -58,6 +79,8 @@ target_sources(${EXECUTABLE_TARGET_NAME}
 target_compile_definitions(${EXECUTABLE_TARGET_NAME}
     PRIVATE
         LOGS_PATH="${LOGS_PATH}"
+        LOGS_COUNT=${LOGS_COUNT}
+        SEARCH_PATTERN="${SEARCH_PATTERN}"
 )
 
 set(COMPILE_OPTIONS)
